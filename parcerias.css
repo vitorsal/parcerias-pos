@@ -480,11 +480,12 @@
   border-right: 1px solid #e0e0e0;
   border-radius: 0 8px 8px 0;
 }
-#parcerias-pos table.pp-instrumentos td { background: #fff; }
+#parcerias-pos table.pp-instrumentos td,
+#parcerias-pos table.pp-instrumentos tbody th { background: #fff; }
 /* Tipos alternados (cor sim, cor não), para separar os grupos na leitura:
-   só tons de cinza, sem verde */
-#parcerias-pos table.pp-instrumentos tbody:nth-of-type(even) td { background: #f5f5f5; }
-#parcerias-pos table.pp-instrumentos tbody:nth-of-type(even) th { background: #e8e8e8; }
+   só tons de cinza, sem verde. A célula do tipo tem o mesmo fundo do resto da linha. */
+#parcerias-pos table.pp-instrumentos tbody:nth-of-type(even) td,
+#parcerias-pos table.pp-instrumentos tbody:nth-of-type(even) th { background: #f5f5f5; }
 #parcerias-pos table.pp-instrumentos tbody tr:first-child > * { border-top: 2px solid var(--pp-verde); }
 #parcerias-pos table.pp-instrumentos tbody:first-of-type tr:first-child > * { border-top: 0; }
 #parcerias-pos table.pp-instrumentos tbody:first-of-type tr:first-child > * { padding-top: 1em; }
