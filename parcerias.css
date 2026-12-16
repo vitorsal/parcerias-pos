@@ -481,6 +481,14 @@
   border-radius: 0 8px 8px 0;
 }
 #parcerias-pos table.pp-instrumentos td { background: #fff; }
+/* Tipos alternados (cor sim, cor não), para separar os grupos na leitura:
+   um verde bem claro, derivado do verde do tema */
+#parcerias-pos table.pp-instrumentos tbody:nth-of-type(even) td {
+  background: color-mix(in srgb, var(--pp-verde) 7%, #fff);
+}
+#parcerias-pos table.pp-instrumentos tbody:nth-of-type(even) th {
+  background: color-mix(in srgb, var(--pp-verde) 13%, #fff);
+}
 #parcerias-pos table.pp-instrumentos tbody tr:first-child > * { border-top: 2px solid var(--pp-verde); }
 #parcerias-pos table.pp-instrumentos tbody:first-of-type tr:first-child > * { border-top: 0; }
 #parcerias-pos table.pp-instrumentos tbody:first-of-type tr:first-child > * { padding-top: 1em; }
