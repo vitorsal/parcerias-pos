@@ -449,6 +449,17 @@
 #parcerias-pos table.pp-instrumentos td:nth-child(3),
 #parcerias-pos table.pp-instrumentos tr:not(:first-child) td:nth-child(2) { font-weight: 400; }
 #parcerias-pos table.pp-instrumentos td a { line-height: 1.8; }
+/* Links dos modelos discretos: texto na cor normal, sublinhado cinza fino; verde só no hover */
+#parcerias-pos table.pp-instrumentos td a {
+  color: var(--pp-texto);
+  text-decoration-color: #bdbdbd;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+#parcerias-pos table.pp-instrumentos td a:hover {
+  color: var(--pp-verde-escuro);
+  text-decoration-color: currentColor;
+}
 #parcerias-pos .pp-nota { font-size: .8em; color: var(--pp-cinza); }
 
 /* Cabeçalho da tabela no estilo dos blocos da Área do Coordenador
