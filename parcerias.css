@@ -1,0 +1,923 @@
+/*
+ * Página "Parcerias na Pós-Graduação" — sugestão para pos.ufg.br (Weby/Cercomp)
+ *
+ * Tudo fica dentro de #parcerias-pos. O seletor por id é proposital: o tema do
+ * Weby zera a margem dos parágrafos com ".page-show .body p", e só uma regra
+ * mais específica devolve o espaçamento sem mexer no resto do site.
+ *
+ * As cores vêm das variáveis do próprio tema (--main-color, --sub-color...),
+ * com o valor atual do pos.ufg.br como reserva. Assim a página acompanha o
+ * modo de alto contraste do site, que redefine essas variáveis.
+ */
+
+#parcerias-pos {
+  --pp-verde: var(--main-color, #43a047);
+  --pp-verde-escuro: var(--sub-color, #358038);
+  --pp-texto: var(--dark-gray, #333333);
+  --pp-cinza: var(--grey, #999999);
+  --pp-cinza-claro: var(--light-grey, #eeeeee);
+  --pp-fundo: var(--bg, #f2f2f2);
+  --pp-amarelo: var(--t-yellow, #eeb628);
+  --pp-azul: var(--dark-blue, #0063a0);
+  --pp-raio: 8px;
+
+  font-family: Lato, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  color: var(--pp-texto);
+  line-height: 1.5;
+}
+
+#parcerias-pos *,
+#parcerias-pos *::before,
+#parcerias-pos *::after { box-sizing: border-box; }
+
+#parcerias-pos p { margin: 0 0 .8em; }
+#parcerias-pos ul,
+#parcerias-pos ol { margin: 0 0 .8em; padding-left: 1.3em; }
+#parcerias-pos li { margin-bottom: .3em; }
+#parcerias-pos strong { font-weight: 700; }
+
+#parcerias-pos a:not(.pp-btn) {
+  color: var(--pp-verde-escuro);
+  font-weight: 400;
+  text-decoration: underline;
+}
+#parcerias-pos a:not(.pp-btn):hover { color: var(--pp-verde); }
+
+#parcerias-pos h2 {
+  font-weight: 300;
+  font-size: 1.6em;
+  line-height: 1.2;
+  color: var(--pp-verde);
+  margin: 2.2em 0 .6em;
+}
+#parcerias-pos h3 {
+  font-weight: 700;
+  font-size: 1em;
+  margin: 1.4em 0 .5em;
+  color: var(--pp-texto);
+}
+#parcerias-pos h4 {
+  font-weight: 700;
+  font-size: .85em;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--pp-verde-escuro);
+  margin: 1em 0 .4em;
+}
+
+/* ---------- Abertura ---------- */
+
+#parcerias-pos .pp-intro {
+  font-size: 1.1em;
+  margin-bottom: 1.2em;
+}
+
+#parcerias-pos .pp-sumario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  margin: 0 0 1.5em;
+  padding: 0;
+  list-style: none;
+}
+#parcerias-pos .pp-sumario li { margin: 0; }
+
+/* Botão no mesmo desenho do .btn do tema (pílula verde, caixa alta) */
+#parcerias-pos .pp-btn {
+  display: inline-block;
+  padding: .55em 1.3em;
+  border: 0;
+  border-radius: 24px;
+  background: var(--pp-verde);
+  color: #fff;
+  font-family: inherit;
+  font-size: .75em;
+  font-weight: 400;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+#parcerias-pos .pp-btn:hover,
+#parcerias-pos .pp-btn:focus-visible { background: var(--pp-verde-escuro); color: #fff; }
+#parcerias-pos .pp-btn--claro {
+  background: #fff;
+  color: var(--pp-verde-escuro);
+  box-shadow: inset 0 0 0 1px var(--pp-verde);
+}
+#parcerias-pos .pp-btn--claro:hover,
+#parcerias-pos .pp-btn--claro:focus-visible { background: var(--pp-verde); color: #fff; }
+
+/* ---------- Avisos e marcações ---------- */
+
+#parcerias-pos .pp-aviso {
+  border-left: 4px solid var(--pp-verde);
+  background: var(--pp-fundo);
+  padding: .8em 1em;
+  border-radius: 0 var(--pp-raio) var(--pp-raio) 0;
+  margin: 1em 0;
+  font-size: .9em;
+}
+#parcerias-pos .pp-aviso--atencao { border-left-color: var(--pp-amarelo); }
+#parcerias-pos .pp-aviso p:last-child { margin-bottom: 0; }
+
+/* Lacunas que a coordenação ainda precisa preencher. Saem da versão publicada. */
+#parcerias-pos .pp-definir {
+  background: #fff3c4;
+  color: #6b5200;
+  font-weight: 400;
+  padding: 0 .25em;
+  border-radius: 3px;
+}
+
+#parcerias-pos .pp-selo {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: .6em;
+  padding: .15em .6em;
+  border-radius: 12px;
+  font-size: .6em;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  background: #fff3c4;
+  color: #6b5200;
+}
+
+/* ---------- Tabela do guia rápido ---------- */
+
+#parcerias-pos .pp-tabela-wrap { overflow-x: auto; margin: 1em 0; }
+#parcerias-pos table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .8em;
+  background: #fff;
+}
+#parcerias-pos caption {
+  text-align: left;
+  font-size: .9em;
+  color: var(--pp-cinza);
+  padding-bottom: .4em;
+}
+#parcerias-pos th,
+#parcerias-pos td {
+  padding: .7em .8em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--pp-cinza-claro);
+}
+#parcerias-pos thead th {
+  background: var(--pp-verde);
+  color: #fff;
+  font-weight: 400;
+}
+#parcerias-pos tbody tr:hover { background: var(--pp-fundo); }
+#parcerias-pos tbody th { font-weight: 400; }
+#parcerias-pos td small { display: block; color: var(--pp-cinza); margin-top: .2em; }
+
+/* ---------- Blocos expansíveis (details/summary nativos) ---------- */
+
+#parcerias-pos details.pp-tipo {
+  background: #fff;
+  border: 1px solid var(--pp-cinza-claro);
+  border-left: 5px solid var(--pp-verde);
+  border-radius: var(--pp-raio);
+  margin: 0 0 .8em;
+  scroll-margin-top: 150px; /* compensa o menu fixo do Weby */
+}
+#parcerias-pos details.pp-tipo > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: .9em 3em .9em 1.1em;
+  position: relative;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: var(--pp-texto);
+}
+#parcerias-pos details.pp-tipo > summary::-webkit-details-marker { display: none; }
+#parcerias-pos details.pp-tipo > summary::after {
+  content: "+";
+  position: absolute;
+  right: 1em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4em;
+  font-weight: 300;
+  color: var(--pp-verde);
+}
+#parcerias-pos details.pp-tipo[open] > summary::after { content: "−"; }
+#parcerias-pos details.pp-tipo > summary:focus-visible { outline: 2px solid var(--pp-verde); outline-offset: 2px; }
+#parcerias-pos details.pp-tipo .pp-sub {
+  display: block;
+  font-size: .7em;
+  color: var(--pp-cinza);
+  margin-top: .15em;
+}
+#parcerias-pos .pp-tipo-corpo { padding: 0 1.1em 1.1em; font-size: .9em; }
+
+/* Seções recolhidas menores (normas, FAQ) */
+#parcerias-pos details.pp-mini {
+  border-bottom: 1px solid var(--pp-cinza-claro);
+}
+#parcerias-pos details.pp-mini > summary {
+  cursor: pointer;
+  padding: .7em 0;
+  font-weight: 400;
+}
+#parcerias-pos details.pp-mini > div { padding: 0 0 .9em 1.1em; font-size: .9em; }
+
+/* ---------- Resumo em 3 linhas ---------- */
+
+#parcerias-pos .pp-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .6em;
+  margin: .4em 0 1em;
+  padding: 0;
+  list-style: none;
+}
+#parcerias-pos .pp-resumo li {
+  background: var(--pp-fundo);
+  border-radius: var(--pp-raio);
+  padding: .7em .9em;
+  margin: 0;
+}
+#parcerias-pos .pp-resumo b {
+  display: block;
+  font-size: .75em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--pp-verde-escuro);
+}
+
+/* ---------- Fluxo simplificado ---------- */
+
+#parcerias-pos ol.pp-fluxo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em 1.6em;
+  list-style: none;
+  padding: 0;
+  margin: .4em 0 1em;
+  counter-reset: passo;
+}
+#parcerias-pos ol.pp-fluxo > li {
+  counter-increment: passo;
+  position: relative;
+  flex: 1 1 140px;
+  max-width: 220px;
+  background: #fff;
+  border: 1px solid var(--pp-verde);
+  border-radius: var(--pp-raio);
+  padding: .6em .7em .6em 2.4em;
+  font-size: .85em;
+  line-height: 1.3;
+  margin: 0;
+}
+#parcerias-pos ol.pp-fluxo > li::before {
+  content: counter(passo);
+  position: absolute;
+  left: .6em;
+  top: .55em;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: var(--pp-verde);
+  color: #fff;
+  font-weight: 700;
+  font-size: .9em;
+  text-align: center;
+  line-height: 1.4em;
+}
+#parcerias-pos ol.pp-fluxo > li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -1.25em;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pp-verde);
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  #parcerias-pos ol.pp-fluxo { flex-direction: column; }
+  #parcerias-pos ol.pp-fluxo > li { max-width: none; }
+  #parcerias-pos ol.pp-fluxo > li:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 1.05em;
+    top: auto;
+    bottom: -1.2em;
+    transform: none;
+  }
+  #parcerias-pos ol.pp-fluxo { gap: 1.2em; }
+}
+
+/* ---------- Checklist: unidade × parceiro ---------- */
+
+#parcerias-pos .pp-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1em;
+  margin: .4em 0 .6em;
+}
+#parcerias-pos .pp-checklist fieldset {
+  border: 1px solid var(--pp-cinza-claro);
+  border-radius: var(--pp-raio);
+  padding: .6em .9em .4em;
+  margin: 0;
+  background: #fff;
+}
+#parcerias-pos .pp-checklist legend {
+  font-weight: 700;
+  font-size: .8em;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--pp-verde-escuro);
+  padding: 0 .3em;
+}
+#parcerias-pos .pp-checklist label {
+  display: flex;
+  gap: .5em;
+  align-items: flex-start;
+  padding: .3em 0;
+  cursor: pointer;
+  font-size: .95em;
+}
+#parcerias-pos .pp-checklist input[type="checkbox"] {
+  margin-top: .3em;
+  accent-color: var(--pp-verde);
+  flex: none;
+}
+#parcerias-pos .pp-checklist input:checked + span { color: var(--pp-cinza); text-decoration: line-through; }
+#parcerias-pos .pp-checklist-acoes { display: flex; gap: .5em; flex-wrap: wrap; margin-bottom: 1em; }
+
+/* ---------- Downloads ---------- */
+
+#parcerias-pos ul.pp-downloads { list-style: none; padding: 0; }
+#parcerias-pos ul.pp-downloads li {
+  padding: .45em 0 .45em 1.6em;
+  position: relative;
+  border-bottom: 1px dashed var(--pp-cinza-claro);
+  margin: 0;
+}
+#parcerias-pos ul.pp-downloads li::before {
+  content: "⬇";
+  position: absolute;
+  left: 0;
+  color: var(--pp-verde);
+}
+
+/* ---------- FAQ ---------- */
+
+#parcerias-pos .pp-busca {
+  width: 100%;
+  max-width: 480px;
+  padding: .6em 1em;
+  border: 1px solid var(--pp-cinza);
+  border-radius: 24px;
+  font: inherit;
+  font-size: .85em;
+  margin-bottom: .8em;
+}
+#parcerias-pos .pp-busca:focus { outline: 2px solid var(--pp-verde); border-color: var(--pp-verde); }
+#parcerias-pos .pp-sem-resultado { display: none; color: var(--pp-cinza); font-size: .9em; }
+
+/* ---------- Contato ---------- */
+
+#parcerias-pos .pp-contato {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1em;
+  background: var(--pp-verde);
+  color: #fff;
+  border-radius: var(--pp-raio);
+  padding: 1.2em 1.4em;
+  margin: 1em 0;
+}
+#parcerias-pos .pp-contato b {
+  display: block;
+  font-size: .75em;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  opacity: .85;
+}
+#parcerias-pos .pp-contato a:not(.pp-btn) { color: #fff; }
+#parcerias-pos .pp-contato .pp-definir { background: #fff3c4; }
+
+/* ---------- Barra de ações e impressão ---------- */
+
+#parcerias-pos .pp-acoes-gerais { display: flex; gap: .5em; flex-wrap: wrap; margin: .5em 0 1em; }
+/* Botões que só funcionam com JS ficam escondidos até o script carregar */
+#parcerias-pos .pp-requer-js { display: none; }
+#parcerias-pos.pp-js .pp-requer-js { display: inline-block; }
+
+@media print {
+  #parcerias-pos .pp-btn,
+  #parcerias-pos .pp-busca,
+  #parcerias-pos .pp-sumario { display: none !important; }
+  #parcerias-pos details.pp-tipo { border: 0; break-inside: avoid; }
+  #parcerias-pos details.pp-tipo > summary::after { content: ""; }
+  #parcerias-pos.pp-imprimindo-um details.pp-tipo:not(.pp-imprimir) { display: none; }
+  #parcerias-pos.pp-imprimindo-um > :not(#pp-tipos) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #parcerias-pos * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Tabela única de instrumentos (primeira tela) ---------- */
+
+#parcerias-pos table.pp-instrumentos { font-size: .82em; }
+#parcerias-pos table.pp-instrumentos caption { font-size: .85em; }
+#parcerias-pos table.pp-instrumentos tbody { border-top: 2px solid var(--pp-verde); }
+#parcerias-pos table.pp-instrumentos tbody:first-of-type { border-top: 0; }
+#parcerias-pos table.pp-instrumentos tbody tr:hover { background: transparent; }
+#parcerias-pos table.pp-instrumentos tbody th {
+  font-weight: 700;
+  width: 24%;
+  background: var(--pp-fundo);
+}
+#parcerias-pos table.pp-instrumentos tbody th small {
+  display: block;
+  font-weight: 300;
+  color: var(--pp-cinza);
+  margin-top: .2em;
+}
+#parcerias-pos table.pp-instrumentos td:nth-child(3),
+#parcerias-pos table.pp-instrumentos tr:not(:first-child) td:nth-child(2) { font-weight: 400; }
+#parcerias-pos table.pp-instrumentos td a { line-height: 1.8; }
+#parcerias-pos .pp-nota { font-size: .8em; color: var(--pp-cinza); }
+
+/* Cabeçalho da tabela no estilo dos blocos da Área do Coordenador
+   (areadocoordenador.prpg.ufg.br/p/tutoriais-gestao-lato): fundo #f8f9fa, texto
+   #2c3e2f, borda #e0e0e0, cantos de 8px e sombra leve. Para arredondar os cantos,
+   a tabela passa a "separate"; a linha entre os grupos vai para a primeira linha
+   de cada grupo, porque borda de tbody só existe no modo "collapse". */
+#parcerias-pos table.pp-instrumentos {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+}
+#parcerias-pos table.pp-instrumentos thead th {
+  background: #f8f9fa;
+  color: #2c3e2f;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding: .9em 1em;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 3px 3px -1px rgba(0, 0, 0, .1);
+}
+#parcerias-pos table.pp-instrumentos thead th:first-child {
+  border-left: 1px solid #e0e0e0;
+  border-radius: 8px 0 0 8px;
+}
+#parcerias-pos table.pp-instrumentos thead th:last-child {
+  border-right: 1px solid #e0e0e0;
+  border-radius: 0 8px 8px 0;
+}
+#parcerias-pos table.pp-instrumentos td { background: #fff; }
+#parcerias-pos table.pp-instrumentos tbody tr:first-child > * { border-top: 2px solid var(--pp-verde); }
+#parcerias-pos table.pp-instrumentos tbody:first-of-type tr:first-child > * { border-top: 0; }
+#parcerias-pos table.pp-instrumentos tbody:first-of-type tr:first-child > * { padding-top: 1em; }
+/* Sombra no cabeçalho inteiro, não em cada célula (evita emendas entre colunas) */
+#parcerias-pos table.pp-instrumentos thead th { box-shadow: none; }
+#parcerias-pos table.pp-instrumentos thead { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .1)); }
+
+/* ---------- Cabeçalho da tabela fixo na rolagem ---------- */
+/* O tema do Weby põe "overflow: auto" no corpo da página (.page-show .body), e isso
+   prende o "sticky" ao corpo, que não rola: o cabeçalho sumiria. Só nas páginas que
+   têm este conteúdo, o overflow volta a "visible". */
+.page-show .body:has(#parcerias-pos) { overflow: visible; }
+#parcerias-pos .pp-tabela-wrap { overflow: visible; }
+
+/* --pp-topo-fixo é a altura do menu do site, que fica fixo no topo quando a página rola
+   (no tema, body>header.fixed: o conteúdo ganha 100px de recuo). Ajuste se o menu mudar. */
+#parcerias-pos table.pp-instrumentos thead th {
+  position: sticky;
+  top: var(--pp-topo-fixo, 100px);
+  z-index: 2;
+}
+
+/* No celular a tabela é mais larga que a tela e precisa rolar para o lado; aí o
+   cabeçalho volta a rolar junto (sticky não funciona dentro de rolagem horizontal). */
+@media (max-width: 760px) {
+  #parcerias-pos .pp-tabela-wrap { overflow-x: auto; }
+}
+
+/* ---------- Saiba mais: blocos por tipo (estilo da Área do Coordenador) ---------- */
+
+#parcerias-pos a.pp-saiba {
+  display: block;
+  margin-top: .4em;
+  font-size: .85em;
+  font-weight: 400;
+  text-decoration: none;
+}
+#parcerias-pos a.pp-saiba:hover { text-decoration: underline; }
+
+#parcerias-pos h2.pp-saiba-titulo { margin-top: 1.8em; }
+
+#parcerias-pos details.pp-bloco {
+  margin: 0 0 10px;
+  border-radius: 8px;
+  scroll-margin-top: calc(var(--pp-topo-fixo, 100px) + 10px);
+}
+#parcerias-pos details.pp-bloco > summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 15px 50px 15px 25px;
+  background: #f8f9fa;
+  color: #2c3e2f;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+  font-size: .95em;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+#parcerias-pos details.pp-bloco > summary::-webkit-details-marker { display: none; }
+#parcerias-pos details.pp-bloco > summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3em;
+  font-weight: 300;
+  color: #2c3e2f;
+}
+#parcerias-pos details.pp-bloco[open] > summary::after { content: "−"; }
+#parcerias-pos details.pp-bloco[open] > summary { border-radius: 8px 8px 0 0; box-shadow: none; }
+#parcerias-pos details.pp-bloco > summary:focus-visible { outline: 2px solid var(--pp-verde); outline-offset: 2px; }
+
+#parcerias-pos .pp-bloco-corpo {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  padding: .6em 25px 1.2em;
+  font-size: .85em;
+}
+#parcerias-pos .pp-bloco-corpo h4 {
+  color: #2c3e2f;
+  margin: 3em 0 .6em; /* espaço entre as seções do bloco */
+}
+#parcerias-pos .pp-bloco-corpo > h4:first-child { margin-top: 1.1em; }
+#parcerias-pos .pp-leve { font-weight: 300; text-transform: none; letter-spacing: 0; color: var(--pp-cinza); }
+
+/* Fluxo leve: número + texto, sem caixas */
+#parcerias-pos ol.pp-passos {
+  list-style: none;
+  counter-reset: passo;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1.4em;
+  padding: 0;
+  margin: 0;
+}
+#parcerias-pos ol.pp-passos > li {
+  counter-increment: passo;
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+  margin: 0;
+  max-width: 15em;
+  line-height: 1.35;
+}
+#parcerias-pos ol.pp-passos > li::before {
+  content: counter(passo);
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--pp-verde);
+  color: #fff;
+  font-size: .8em;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5em;
+}
+
+#parcerias-pos .pp-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 2em;
+}
+#parcerias-pos ul.pp-lista { margin: 0; padding-left: 1.1em; }
+#parcerias-pos ul.pp-lista li { margin-bottom: .2em; }
+
+#parcerias-pos dl.pp-perguntas { margin: 0; }
+#parcerias-pos dl.pp-perguntas dt { font-weight: 400; margin-top: .6em; }
+#parcerias-pos dl.pp-perguntas dd { margin: .1em 0 0; color: #555; }
+
+#parcerias-pos .pp-veja {
+  margin: 3em 0 0;
+  padding-top: .8em;
+  border-top: 1px solid var(--pp-cinza-claro);
+  font-size: .95em;
+}
+/* Linha dos POPs logo abaixo de outra "Veja também": sem nova borda */
+#parcerias-pos .pp-veja + .pp-veja {
+  margin-top: .3em;
+  padding-top: 0;
+  border-top: 0;
+}
+/* Passos do fluxo em grade: os 5 cabem numa linha no computador */
+#parcerias-pos ol.pp-passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .5em 1.2em;
+}
+#parcerias-pos ol.pp-passos > li { max-width: none; }
+#parcerias-pos .pp-nota { margin-top: 1.5em; }
+
+/* =====================================================================
+   Página "Parcerias na Pós-Graduação" (acordos.html), gerada por
+   assistente/scripts/gerar_pagina_acordos.py. Prefixo pa-.
+   ===================================================================== */
+
+#parcerias-pos .pa-topo {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5em 1em;
+  font-size: .85em;
+}
+#parcerias-pos .pa-leve { color: var(--pp-cinza); font-weight: 300; }
+#parcerias-pos.pa-pagina h2:first-of-type { margin-top: 1.2em; }
+
+/* Panorama: tipo × ano, vigentes em destaque e assinados como número menor */
+#parcerias-pos table.pa-panorama {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  font-size: .8em;
+}
+#parcerias-pos table.pa-panorama thead th {
+  background: #f8f9fa;
+  color: #2c3e2f;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  text-align: center;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+}
+#parcerias-pos table.pa-panorama thead th:first-child {
+  text-align: left;
+  border-left: 1px solid #e0e0e0;
+  border-radius: 8px 0 0 8px;
+}
+#parcerias-pos table.pa-panorama thead th:last-child {
+  border-right: 1px solid #e0e0e0;
+  border-radius: 0 8px 8px 0;
+}
+#parcerias-pos table.pa-panorama thead { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .1)); }
+#parcerias-pos table.pa-panorama td,
+#parcerias-pos table.pa-panorama tbody th { background: #fff; vertical-align: middle; }
+#parcerias-pos table.pa-panorama tbody th { white-space: nowrap; }
+#parcerias-pos table.pa-panorama tbody th a { text-decoration: none; }
+#parcerias-pos table.pa-panorama tbody th a:hover { text-decoration: underline; }
+#parcerias-pos table.pa-panorama td { text-align: center; line-height: 1.2; white-space: nowrap; }
+#parcerias-pos table.pa-panorama .pa-vazio { color: #c4c4c4; }
+#parcerias-pos table.pa-panorama .pa-total { background: #f8f9fa; }
+#parcerias-pos table.pa-panorama .pa-total .pa-vig { font-weight: 700; }
+#parcerias-pos table.pa-panorama tr.pa-linha-total > * {
+  border-top: 2px solid var(--pp-verde);
+  background: #f8f9fa;
+  font-weight: 700;
+}
+#parcerias-pos .pa-vig { display: block; font-size: 1.15em; font-weight: 400; color: var(--pp-texto); }
+#parcerias-pos .pa-ass { display: block; font-size: .8em; font-weight: 700; color: var(--pp-verde-escuro); }
+#parcerias-pos .pa-legenda { font-size: .75em; color: var(--pp-cinza); }
+#parcerias-pos .pa-legenda .pa-vig,
+#parcerias-pos .pa-legenda .pa-ass { display: inline; margin-left: .8em; }
+#parcerias-pos .pa-legenda > .pa-vig:first-child { margin-left: 0; }
+
+/* Abas sem JavaScript: cada aba é um alvo (#acordos-estagio...). Sem alvo no
+   endereço, aparece a primeira ("Todos"). Funciona também com link direto. */
+#parcerias-pos .pa-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6em;
+  margin: 1.2em 0 0;
+  border-bottom: 1px solid #dcdcdc;
+}
+#parcerias-pos .pa-nav a {
+  display: inline-block;
+  padding: .5em 0 .55em;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: #666;
+  font-size: .8em;
+  font-weight: 400;
+  text-decoration: none;
+}
+#parcerias-pos .pa-nav a span { color: var(--pp-cinza); font-size: .9em; margin-left: .25em; }
+#parcerias-pos .pa-nav a:hover { color: var(--pp-texto); }
+#parcerias-pos .pa-abas:not(:has(.pa-aba:target)) .pa-nav a[href="#acordos-todos"],
+#parcerias-pos .pa-abas:has(#acordos-todos:target) .pa-nav a[href="#acordos-todos"],
+#parcerias-pos .pa-abas:has(#acordos-estagio:target) .pa-nav a[href="#acordos-estagio"],
+#parcerias-pos .pa-abas:has(#acordos-especializacao:target) .pa-nav a[href="#acordos-especializacao"],
+#parcerias-pos .pa-abas:has(#acordos-mestrado-doutorado:target) .pa-nav a[href="#acordos-mestrado-doutorado"],
+#parcerias-pos .pa-abas:has(#acordos-residencia:target) .pa-nav a[href="#acordos-residencia"],
+#parcerias-pos .pa-abas:has(#acordos-mobilidade:target) .pa-nav a[href="#acordos-mobilidade"],
+#parcerias-pos .pa-abas:has(#acordos-cotutela:target) .pa-nav a[href="#acordos-cotutela"],
+#parcerias-pos .pa-abas:has(#acordos-pdi:target) .pa-nav a[href="#acordos-pdi"],
+#parcerias-pos .pa-abas:has(#acordos-outros:target) .pa-nav a[href="#acordos-outros"] {
+  border-bottom-color: var(--pp-verde);
+  color: var(--pp-texto);
+  font-weight: 700;
+}
+
+#parcerias-pos .pa-aba { display: none; scroll-margin-top: 150px; }
+#parcerias-pos .pa-aba:target,
+#parcerias-pos .pa-abas:not(:has(.pa-aba:target)) .pa-aba:first-of-type { display: block; }
+#parcerias-pos .pa-aba h3 {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+#parcerias-pos .pa-aba > .pa-lista { margin-top: 1.2em; }
+
+/* Lista de acordos: parceiro, objeto e vigência em destaque; o resto numa linha menor */
+#parcerias-pos ul.pa-lista { list-style: none; margin: 0; padding: 0; }
+#parcerias-pos li.pa-acordo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "parceiro vigencia"
+    "objeto   vigencia"
+    "sec      sec";
+  gap: .35em 2em;
+  margin: 0;
+  padding: 1.4em 1.3em; /* respiro entre um acordo e outro */
+  background: #fff;
+  border-bottom: 1px solid var(--pp-cinza-claro);
+  font-size: .8em;
+}
+#parcerias-pos li.pa-acordo:first-child { border-radius: 8px 8px 0 0; }
+#parcerias-pos li.pa-acordo:last-child { border-bottom: 0; border-radius: 0 0 8px 8px; }
+
+/* 1º nível: o parceiro, que é o que a pessoa procura */
+#parcerias-pos .pa-parceiro {
+  grid-area: parceiro;
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #222;
+}
+/* 2º nível: ainda vale, e até quando */
+#parcerias-pos .pa-vigencia {
+  grid-area: vigencia;
+  text-align: right;
+  line-height: 1.25;
+  min-width: 9.5em;
+}
+#parcerias-pos .pa-vig-rotulo {
+  display: block;
+  font-size: .72em;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#parcerias-pos .pa-vig-data { display: block; font-size: 1.2em; font-weight: 700; color: #222; }
+/* Nos vigentes, só "até 05/08/2031": o rótulo vira texto leve na mesma linha da data */
+#parcerias-pos .pa-vig-rotulo.pa-ok {
+  display: inline;
+  margin-right: .25em;
+  color: var(--pp-cinza);
+  font-size: .85em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#parcerias-pos .pa-vig-rotulo.pa-ok + .pa-vig-data { display: inline; }
+#parcerias-pos .pa-vig-periodo { display: block; font-size: .8em; color: var(--pp-cinza); }
+/* 3º nível: do que trata */
+#parcerias-pos .pa-objeto {
+  grid-area: objeto;
+  max-width: 48em;
+  color: #666;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* 4º nível: dados de referência */
+#parcerias-pos .pa-sec {
+  grid-area: sec;
+  margin-top: .4em;
+  font-size: .8em;
+  color: #9a9a9a;
+}
+#parcerias-pos .pa-chip {
+  margin-left: .6em;
+  color: var(--pp-cinza);
+  font-size: .75em;
+  font-weight: 400;
+}
+#parcerias-pos .pa-ok { color: var(--pp-verde-escuro); font-weight: 700; }
+#parcerias-pos .pa-fim { color: var(--pp-cinza); font-weight: 700; }
+#parcerias-pos .pa-aviso { color: #a06a00; font-weight: 700; }
+
+@media (max-width: 760px) {
+  #parcerias-pos li.pa-acordo {
+    grid-template-columns: 1fr;
+    grid-template-areas: "parceiro" "objeto" "vigencia" "sec";
+  }
+  #parcerias-pos .pa-vigencia { text-align: left; margin-top: .3em; }
+  #parcerias-pos .pa-vig-rotulo,
+  #parcerias-pos .pa-vig-data { display: inline; margin-right: .4em; }
+}
+
+/* "Ver todos": encerrados e sem vencimento, fechados por padrão */
+#parcerias-pos details.pa-todos { margin-top: 1.2em; }
+#parcerias-pos details.pa-todos > summary {
+  cursor: pointer;
+  display: inline-block;
+  padding: .4em 1em;
+  border: 1px solid var(--pp-verde);
+  border-radius: 999px;
+  color: var(--pp-verde-escuro);
+  font-size: .8em;
+  font-weight: 400;
+}
+#parcerias-pos details.pa-todos > summary:hover { background: var(--pp-verde); color: #fff; }
+#parcerias-pos details.pa-todos[open] > summary { margin-bottom: .8em; }
+#parcerias-pos details.pa-todos li.pa-acordo { background: #fafafa; }
+
+/* Na página das minutas: atalho para a página de acordos */
+#parcerias-pos .pp-ver-acordos { margin: 0 0 .5em; text-align: right; font-size: .85em; }
+
+/* Título da página (h1 do tema do Weby): no tema é Lato 300 a 2.4em, grande demais perto do
+   conteúdo e com contraste forte entre maiúsculas e minúsculas. O :has limita a mudança às
+   páginas que têm este conteúdo; o resto do site continua com o título do tema. */
+.page-show:has(#parcerias-pos) header h1 {
+  font-size: 1.6em;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: .01em;
+  margin-bottom: 28px;
+}
+
+/* Filtros da página de acordos (unidade, ano de assinatura, ano de encerramento). Só aparecem
+   com o acordos.js; sem ele, o formulário fica oculto e as abas funcionam como antes. */
+#parcerias-pos .pa-filtros[hidden],
+#parcerias-pos .pa-acordo[hidden],
+#parcerias-pos .pa-todos[hidden],
+#parcerias-pos .pa-sem-resultado[hidden],
+#parcerias-pos .pa-limpar[hidden] { display: none; }
+#parcerias-pos .pa-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .6em 1.6em;
+  margin: 1em 0 0;
+  font-size: .75em;
+}
+#parcerias-pos .pa-filtros label {
+  display: flex;
+  flex-direction: column;
+  gap: .15em;
+  font-size: .85em;
+  font-weight: 400;
+  color: var(--pp-cinza);
+}
+#parcerias-pos .pa-filtros select {
+  min-width: 9em;
+  max-width: 20em;
+  padding: .3em 0;
+  border: 0;
+  border-bottom: 1px solid #ccc;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: var(--pp-texto);
+}
+#parcerias-pos .pa-filtros select:focus-visible { outline: 2px solid var(--pp-verde); outline-offset: 1px; }
+#parcerias-pos .pa-limpar {
+  padding: .3em 0;
+  border: 0;
+  background: none;
+  color: var(--pp-verde-escuro);
+  font: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#parcerias-pos .pa-limpar:hover { color: var(--pp-verde); }
+#parcerias-pos .pa-filtro-resumo { flex-basis: 100%; margin: 0; }
+#parcerias-pos .pa-filtro-resumo:empty { display: none; }
