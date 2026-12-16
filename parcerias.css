@@ -449,14 +449,17 @@
 #parcerias-pos table.pp-instrumentos td:nth-child(3),
 #parcerias-pos table.pp-instrumentos tr:not(:first-child) td:nth-child(2) { font-weight: 400; }
 #parcerias-pos table.pp-instrumentos td a { line-height: 1.8; }
-/* Links dos modelos discretos: texto na cor normal, sublinhado cinza fino; verde só no hover */
-#parcerias-pos table.pp-instrumentos td a {
+/* Links discretos, na tabela e nos blocos "Saiba mais": texto na cor normal,
+   sublinhado cinza fino; verde só no hover */
+#parcerias-pos table.pp-instrumentos td a,
+#parcerias-pos .pp-bloco-corpo a {
   color: var(--pp-texto);
   text-decoration-color: #bdbdbd;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-#parcerias-pos table.pp-instrumentos td a:hover {
+#parcerias-pos table.pp-instrumentos td a:hover,
+#parcerias-pos .pp-bloco-corpo a:hover {
   color: var(--pp-verde-escuro);
   text-decoration-color: currentColor;
 }
@@ -582,7 +585,7 @@
   font-size: .85em;
 }
 #parcerias-pos .pp-bloco-corpo h4 {
-  color: #2c3e2f;
+  color: var(--pp-texto);
   margin: 3em 0 .6em; /* espaço entre as seções do bloco */
 }
 #parcerias-pos .pp-bloco-corpo > h4:first-child { margin-top: 1.1em; }
@@ -613,8 +616,8 @@
   width: 1.5em;
   height: 1.5em;
   border-radius: 50%;
-  background: var(--pp-verde);
-  color: #fff;
+  background: #e8e8e8; /* cinza, sem verde: mais formal */
+  color: var(--pp-texto);
   font-size: .8em;
   font-weight: 700;
   text-align: center;
