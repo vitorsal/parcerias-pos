@@ -44,7 +44,7 @@ os de alterações (R20–22) continuam privados e fora da página.
 | `index.html` | Prévia completa. Abra no navegador. O conteúdo da página fica entre os comentários `INÍCIO DO CONTEÚDO PARA O CORPO DA PÁGINA NO WEBY` e `FIM DO CONTEÚDO...`. O resto imita o cabeçalho do site e serve só para a prévia. |
 | `parcerias.css` | Estilo. Tudo fica preso a `#parcerias-pos`, para não afetar o resto do site. Usa as variáveis de cor do tema do pos.ufg.br (`--main-color` etc.). |
 | `acordos.html` | Página de acordos: panorama por ano e lista dos vigentes por aba. **Gerada**, não editar à mão: `python3 scripts/gerar_pagina_acordos.py` na raiz do assistente, depois de cada sincronização da planilha. Usa o mesmo `parcerias.css` e não precisa de JS para as abas. No Weby, vira uma página separada, e os links `acordos.html` passam a apontar para o endereço dela. |
-| `acordos.js` | Filtros da página de acordos (unidade, ano de assinatura, ano de encerramento). Opcional: sem ele, os seletores ficam ocultos e a página funciona só com as abas. No Weby, vai num componente "HTML / Em branco" no fim do documento da página de acordos. Não faz chamadas de rede. |
+| `acordos.js` | Filtros da página de acordos (unidade, ano de assinatura, ano de encerramento) e paginação das listas, 10 acordos por página. Opcional: sem ele, os seletores ficam ocultos, as listas aparecem inteiras e a página funciona só com as abas. No Weby, vai num componente "HTML / Em branco" no fim do documento da página de acordos. Não faz chamadas de rede. |
 | `parcerias.js` | Melhorias opcionais: abrir o bloco pelo link, abrir e fechar todos, lembrar o checklist no navegador, imprimir um tipo e buscar no FAQ. Não faz chamadas de rede. |
 
 ## Como montar no Weby (para a Comunicação)

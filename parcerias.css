@@ -897,6 +897,30 @@
 #parcerias-pos .pa-todos[hidden],
 #parcerias-pos .pa-sem-resultado[hidden],
 #parcerias-pos .pa-limpar[hidden] { display: none; }
+/* Paginação das listas (acordos.js): 10 por página, botões discretos em cinza */
+#parcerias-pos li.pa-acordo.pa-fora-pagina,
+#parcerias-pos .pa-paginas[hidden] { display: none; }
+#parcerias-pos .pa-paginas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+  margin: 1em 0 0;
+  font-size: .85em;
+  color: var(--pp-cinza);
+}
+#parcerias-pos .pa-paginas button {
+  padding: .35em .9em;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--pp-texto);
+  font: inherit;
+  cursor: pointer;
+}
+#parcerias-pos .pa-paginas button:hover:not(:disabled) { border-color: #999; }
+#parcerias-pos .pa-paginas button:disabled { color: #c4c4c4; cursor: default; }
+#parcerias-pos .pa-paginas button:focus-visible { outline: 2px solid #999; outline-offset: 1px; }
 #parcerias-pos .pa-filtros {
   display: flex;
   flex-wrap: wrap;

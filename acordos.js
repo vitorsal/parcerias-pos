@@ -1,8 +1,10 @@
 /*
  * Página de acordos: filtros por unidade, ano de assinatura e ano de encerramento.
  *
- * Opcional. Sem este arquivo a página funciona igual, só com as abas (CSS puro), e os
- * seletores continuam ocultos. Com ele, os seletores aparecem e filtram as listas de todas
+ * Também pagina as listas, 10 acordos por página.
+ *
+ * Opcional. Sem este arquivo a página funciona igual, só com as abas (CSS puro), as listas
+ * aparecem inteiras e os seletores continuam ocultos. Com ele, os seletores aparecem e filtram as listas de todas
  * as abas, inclusive os "Ver todos". Nada sai do navegador.
  *
  * Os dados vêm dos atributos de cada <li class="pa-acordo">, gravados pelo gerador
@@ -14,6 +16,65 @@
 
   var raiz = document.getElementById("parcerias-pos");
   if (!raiz) return;
+
+  // ---------- Paginação: 10 acordos por página em cada lista ----------
+  // Cada <ul class="pa-lista"> (os vigentes da aba e o "Ver todos") pagina sozinha. Conta
+  // só os itens que passam no filtro (li.hidden = fora do filtro); os que passam mas estão
+  // em outra página levam a classe pa-fora-pagina. Sem este arquivo, a lista aparece inteira.
+  var POR_PAGINA = 10;
+  var listas = Array.prototype.slice.call(raiz.querySelectorAll("ul.pa-lista"));
+
+  listas.forEach(function (ul) {
+    var nav = document.createElement("nav");
+    nav.className = "pa-paginas";
+    nav.setAttribute("aria-label", "Páginas da lista");
+    nav.innerHTML =
+      '<button type="button" class="pa-pag-ant">‹ Anterior</button>' +
+      '<span class="pa-pag-info" aria-live="polite"></span>' +
+      '<button type="button" class="pa-pag-prox">Próxima ›</button>';
+    ul.parentNode.insertBefore(nav, ul.nextSibling);
+    ul._pagina = 1;
+    ul._nav = nav;
+    nav.querySelector(".pa-pag-ant").addEventListener("click", function () { irPara(ul, ul._pagina - 1); });
+    nav.querySelector(".pa-pag-prox").addEventListener("click", function () { irPara(ul, ul._pagina + 1); });
+  });
+
+  function paginar(ul) {
+    var itens = Array.prototype.slice.call(ul.querySelectorAll("li.pa-acordo")).filter(function (li) {
+      return !li.hidden;
+    });
+    var paginas = Math.max(1, Math.ceil(itens.length / POR_PAGINA));
+    if (ul._pagina > paginas) ul._pagina = paginas;
+    var ini = (ul._pagina - 1) * POR_PAGINA;
+    var fim = Math.min(ini + POR_PAGINA, itens.length);
+    ul.querySelectorAll("li.pa-acordo").forEach(function (li) { li.classList.remove("pa-fora-pagina"); });
+    itens.forEach(function (li, i) {
+      if (i < ini || i >= fim) li.classList.add("pa-fora-pagina");
+    });
+    var nav = ul._nav;
+    nav.hidden = paginas <= 1;
+    nav.querySelector(".pa-pag-ant").disabled = ul._pagina <= 1;
+    nav.querySelector(".pa-pag-prox").disabled = ul._pagina >= paginas;
+    nav.querySelector(".pa-pag-info").textContent =
+      "Página " + ul._pagina + " de " + paginas + " · " + (ini + 1) + "–" + fim + " de " + itens.length;
+  }
+
+  function irPara(ul, pagina) {
+    ul._pagina = pagina;
+    paginar(ul);
+    // Se o topo da lista saiu da tela, volta para ele.
+    if (ul.getBoundingClientRect().top < 0) ul.scrollIntoView({ block: "start" });
+  }
+
+  function paginarTudo(voltarAoInicio) {
+    listas.forEach(function (ul) {
+      if (voltarAoInicio) ul._pagina = 1;
+      paginar(ul);
+    });
+  }
+  paginarTudo(true);
+
+  // ---------- Filtros ----------
   var form = raiz.querySelector(".pa-filtros");
   if (!form) return;
   form.hidden = false;
@@ -76,6 +137,8 @@
       var link = raiz.querySelector('.pa-nav a[href="#' + sec.id + '"] .pa-n-vig');
       if (link) link.textContent = ativo ? vig + out : link.getAttribute("data-original");
     });
+
+    paginarTudo(true);
 
     if (!ativo) {
       resumo.textContent = "";
